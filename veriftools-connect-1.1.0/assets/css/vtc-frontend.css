@@ -1,0 +1,102 @@
+/* assets/css/vtc-frontend.css */
+
+/* Animations */
+@keyframes vtc-fade-in { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+.vtc-generator-view, .vtc-dashboard-view { animation: vtc-fade-in 0.3s ease-out; }
+
+/* Base Structure */
+.vtc-widget-container { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 35px; box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.08); margin: 30px auto; max-width: 1200px; box-sizing: border-box; text-align: left; position: relative; }
+.vtc-widget-container * { box-sizing: border-box; }
+
+/* Header */
+.vtc-header-card { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #f1f5f9; padding-bottom: 25px; margin-bottom: 35px; }
+.vtc-header-info { display: flex; flex-direction: column; align-items: flex-start; gap: 8px;}
+.vtc-title { margin: 0 !important; font-size: 26px !important; color: #0f172a !important; font-weight: 800 !important; letter-spacing: -0.5px;}
+.vtc-price-badge { background: #f0fdf4 !important; color: #16a34a !important; padding: 6px 16px; border-radius: 30px; font-weight: 700; font-size: 14px; border: 1px solid #bbf7d0 !important; display: inline-flex; align-items: center;}
+.vtc-wallet-box { display: flex; align-items: center; gap: 15px; background: #f8fafc; padding: 15px 25px; border-radius: 12px; border: 1px solid #e2e8f0; }
+.vtc-balance-wrapper { display: flex; flex-direction: column; align-items: flex-end; }
+.vtc-balance-label { font-size: 12px; color: #64748b; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+.vtc-balance-amount { color: #0f172a; font-size: 22px; font-weight: 800; line-height: 1.2; }
+
+/* 🔴 Buttons (100% Isolated from Astra Theme) */
+.vtc-btn { display: inline-flex !important; justify-content: center !important; align-items: center !important; padding: 12px 24px !important; border-radius: 10px !important; font-weight: 600 !important; font-size: 15px !important; cursor: pointer !important; transition: all 0.2s ease !important; border: none !important; text-decoration: none !important; line-height: 1.5 !important; box-shadow: none; outline: none !important; }
+.vtc-btn-sm { padding: 8px 16px !important; font-size: 14px !important; border-radius: 8px !important;}
+.vtc-btn-lg { padding: 16px 24px !important; font-size: 16px !important; }
+.vtc-btn-full { width: 100% !important; }
+
+.vtc-btn-primary { background-color: #3b82f6 !important; color: #ffffff !important; box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25) !important; }
+.vtc-btn-primary:hover, .vtc-btn-primary:focus { background-color: #2563eb !important; color: #ffffff !important; transform: translateY(-1px) !important; }
+
+.vtc-btn-dark { background-color: #0f172a !important; color: #ffffff !important; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2) !important; }
+.vtc-btn-dark:hover, .vtc-btn-dark:focus { background-color: #1e293b !important; color: #ffffff !important; transform: translateY(-1px) !important; }
+
+.vtc-btn-success { background-color: #10b981 !important; color: #ffffff !important; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25) !important; }
+.vtc-btn-success:hover, .vtc-btn-success:focus { background-color: #059669 !important; color: #ffffff !important; transform: translateY(-1px) !important; }
+
+/* 🔴 Outline Buttons (Dashboard & Download) - Fixed Hover Issue */
+.vtc-btn-outline { background-color: #ffffff !important; color: #334155 !important; border: 1px solid #cbd5e1 !important; box-shadow: 0 2px 5px rgba(0,0,0,0.02) !important;}
+.vtc-btn-outline:hover, .vtc-btn-outline:focus, a.vtc-btn-outline:hover, a.vtc-btn-outline:focus { background-color: #f8fafc !important; color: #0f172a !important; border-color: #94a3b8 !important; }
+
+.vtc-btn:disabled { opacity: 0.6 !important; cursor: not-allowed !important; transform: none !important; box-shadow: none !important; }
+
+/* 🔴 Tab Buttons (My Documents / Settings) - Fixed Active/Hover Issue */
+.vtc-dash-tab-btn, .vtc-modal-tab-btn { background-color: transparent !important; border: none !important; padding: 10px 0 15px 0 !important; font-size: 16px !important; font-weight: 700 !important; color: #94a3b8 !important; cursor: pointer !important; transition: 0.2s !important; border-bottom: 3px solid transparent !important; margin-bottom: -2px !important; box-shadow: none !important; outline: none !important;}
+.vtc-dash-tab-btn:hover, .vtc-modal-tab-btn:hover { color: #475569 !important; background-color: transparent !important; }
+.vtc-dash-tab-btn.active, .vtc-modal-tab-btn.active { color: #3b82f6 !important; border-bottom-color: #3b82f6 !important; background-color: transparent !important; box-shadow: none !important; }
+
+/* Alerts */
+.vtc-alert { padding: 15px 20px; border-radius: 10px; margin-bottom: 20px; font-size: 14px; text-align: center; }
+.vtc-alert-warning { background: #fff8e5; color: #856404; border: 1px solid #ffeeba; }
+.vtc-alert-danger { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+.vtc-alert-info { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+.vtc-alert-success { background: #f0fdf4; color: #16a34a; border: 1px solid #bbf7d0; }
+
+/* Dynamic Form Layout */
+.vtc-grid-layout { display: grid; grid-template-columns: 1fr 1.1fr; gap: 50px; align-items: start; }
+@media (max-width: 900px) { 
+    .vtc-grid-layout { grid-template-columns: 1fr; gap: 30px;} 
+    .vtc-header-card { flex-direction: column; align-items: stretch; gap: 20px; }
+    .vtc-wallet-box { justify-content: space-between; flex-direction: row; align-items: center;}
+}
+.vtc-form-group { margin-bottom: 24px; }
+.vtc-form-group label { display: flex; align-items: center; font-weight: 600; color: #334155; margin-bottom: 10px; font-size: 14px; text-transform: capitalize;}
+.vtc-form-control { width: 100%; padding: 15px 18px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 15px; background: #ffffff; color: #0f172a; transition: all 0.2s ease; }
+.vtc-form-control:focus { border-color: #3b82f6; outline: none; box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1); }
+.vtc-input-lg { font-size: 20px; padding: 18px 20px; font-weight: bold; text-align: center; }
+
+/* File Upload */
+.vtc-file-wrapper { position: relative; }
+.vtc-form-group input[type="file"] { width: 100%; padding: 14px; background: #f8fafc; border: 2px dashed #cbd5e1; border-radius: 10px; cursor: pointer; color: #64748b; font-size: 14px; transition: 0.2s;}
+.vtc-form-group input[type="file"]:hover { border-color: #3b82f6; background: #eff6ff; }
+.vtc-sig-box { background: #f8fafc; padding: 25px; border-radius: 14px; border: 1px solid #e2e8f0; }
+
+/* Preview Box */
+.vtc-preview-column { position: sticky; top: 20px; }
+.vtc-preview-box { background: #f8fafc; border: 2px dashed #cbd5e1; border-radius: 16px; min-height: 450px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; padding: 20px; }
+.vtc-result-img { max-width: 100%; height: auto; border-radius: 10px; transition: 0.3s; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+.vtc-empty-state { display: flex; flex-direction: column; align-items: center; color: #94a3b8; font-weight: 600; font-size: 16px;}
+.vtc-loader-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.9); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 10; backdrop-filter: blur(4px); border-radius: 14px;}
+.vtc-spinner { width: 50px; height: 50px; border: 4px solid #f1f5f9; border-top: 4px solid #3b82f6; border-radius: 50%; animation: vtc-spin 1s linear infinite; margin-bottom: 20px; }
+@keyframes vtc-spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+.vtc-loader-text { font-weight: 700; color: #0f172a; font-size: 16px; }
+
+/* Global Modals */
+.vtc-modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.75); backdrop-filter: blur(5px); display: flex; align-items: center; justify-content: center; z-index: 999999; }
+.vtc-modal-card { background: #ffffff; padding: 45px; border-radius: 24px; width: 100%; max-width: 450px; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25); box-sizing: border-box; position: relative; animation: vtc-modal-pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+@keyframes vtc-modal-pop { 0% { transform: scale(0.9); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+.vtc-modal-close-icon { position: absolute; top: 20px; right: 20px; background: #f1f5f9; border: none; width: 36px; height: 36px; border-radius: 50%; font-size: 24px; color: #64748b; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: 0.2s; line-height: 1;}
+.vtc-modal-close-icon:hover { background: #e2e8f0; color: #0f172a; }
+.vtc-modal-title { margin: 0 0 10px 0; color: #0f172a; font-size: 24px; font-weight: 800; text-align: center; }
+.vtc-modal-subtitle { margin: 0 0 30px 0; color: #64748b; font-size: 15px; text-align: center; line-height: 1.5; }
+.vtc-modal-tabs { display: flex; border-bottom: 2px solid #f1f5f9; margin-bottom: 30px; }
+
+/* Dashboard Built-in */
+.vtc-dash-tabs { display: flex; gap: 20px; border-bottom: 2px solid #f1f5f9; margin-bottom: 30px; }
+.vtc-history-grid { display: grid; grid-template-columns: 1fr; gap: 15px; }
+.vtc-history-card { display: flex; align-items: center; background: #ffffff; padding: 20px; border-radius: 12px; border: 1px solid #e2e8f0; transition: 0.2s; }
+.vtc-history-card:hover { border-color: #cbd5e1; box-shadow: 0 4px 15px rgba(0,0,0,0.03); transform: translateY(-2px); }
+.vtc-history-icon { background: #eff6ff; padding: 12px; border-radius: 10px; margin-right: 20px; }
+.vtc-history-info { flex-grow: 1; display: flex; flex-direction: column; }
+.vtc-history-title { color: #0f172a; font-size: 16px; margin: 0 0 5px 0; font-weight: 700;}
+.vtc-history-time { color: #64748b; font-size: 13px; font-weight: 600;}
+@media (max-width: 768px) { .vtc-dash-header-inline { flex-direction: column; align-items: flex-start; gap: 20px; } }
